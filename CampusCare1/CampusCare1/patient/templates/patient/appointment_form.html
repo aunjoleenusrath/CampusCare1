@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="p-4 bg-white shadow rounded-4">
+    <h4 class="fw-bold text-primary mb-4">Book an Appointment</h4>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary w-100">Submit</button>
+    </form>
+    <a href="{% url 'patient:appointments' %}" class="btn btn-outline-secondary mt-3">← Back to Appointments</a>
+  </div>
+</div>
+{% endblock %}

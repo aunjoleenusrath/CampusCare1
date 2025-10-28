@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<style>
+  body { background: linear-gradient(135deg, #c9e7ff, #a8c7ff); min-height: 100vh; }
+  .hero {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0, 80, 200, 0.2);
+    padding: 2.5rem;
+  }
+  .portal-card {
+    background: rgba(255,255,255,.9);
+    border-radius: 18px;
+    padding: 1.6rem;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+    transition: all .3s;
+  }
+  .portal-card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,80,200,.3); }
+</style>
+
+<div class="container py-5">
+  <div class="hero text-center mb-5">
+    <h2 class="fw-bold text-primary">Welcome to CampusCare</h2>
+    <p class="text-secondary">Access appointments, medicines, ambulance, documents, and your health stats — all in one blue-glass portal 💙</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4"><a href="{% url 'patient:appointments' %}" class="portal-card d-block text-decoration-none text-dark">🩺 Book Appointment</a></div>
+    <div class="col-md-4"><a href="{% url 'patient:products' %}" class="portal-card d-block text-decoration-none text-dark">💊 Buy Medicines</a></div>
+    <div class="col-md-4"><a href="{% url 'patient:ambulance' %}" class="portal-card d-block text-decoration-none text-dark">🚑 Ambulance</a></div>
+    <div class="col-md-4"><a href="{% url 'patient:documents' %}" class="portal-card d-block text-decoration-none text-dark">📁 My Documents</a></div>
+    <div class="col-md-4"><a href="{% url 'patient:health' %}" class="portal-card d-block text-decoration-none text-dark">📊 Health Tracker</a></div>
+    <div class="col-md-4"><a href="{% url 'patient:orders' %}" class="portal-card d-block text-decoration-none text-dark">🛒 My Orders</a></div>
+  </div>
+</div>
+{% endblock %}

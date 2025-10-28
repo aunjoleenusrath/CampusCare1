@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="p-4 bg-white rounded-4 shadow">
+    <h4 class="text-primary fw-bold mb-3">My Orders</h4>
+    <table class="table align-middle table-hover">
+      <thead class="table-primary">
+        <tr><th>Product</th><th>Quantity</th><th>Total</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td>{{ o.product.name }}</td>
+          <td>{{ o.quantity }}</td>
+          <td>৳ {{ o.total }}</td>
+          <td>{{ o.created_at|date:"M d, Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-center text-muted">No orders found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{% url 'patient:dashboard' %}" class="btn btn-outline-secondary mt-3">← Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

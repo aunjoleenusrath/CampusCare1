@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Buy {{ product.name }}{% endblock %}
+{% block content %}
+<div class="col-12 col-lg-6 mx-auto p-4 glass">
+  <h4 class="mb-2">{{ product.name }}</h4>
+  <small class="text-secondary">{{ product.get_category_display }}</small>
+  <p class="mt-2">{{ product.description }}</p>
+  <div class="fw-bold text-primary mb-3">Price: ৳ {{ product.price }}</div>
+  <form method="post">{% csrf_token %}
+    <div class="row g-2 align-items-end">
+      <div class="col-6">{{ form.quantity }}</div>
+      <div class="col-6"><button class="btn btn-primary w-100">Place Order</button></div>
+    </div>
+  </form>
+</div>
+{% endblock %}

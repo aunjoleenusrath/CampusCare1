@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Sign Up | CampusCare{% endblock %}
+{% block content %}
+
+<style>
+  /* Fullscreen layer: ignores base container width/padding */
+  .cc-fullscreen {
+    position: fixed;      /* <-- key: detach from base container */
+    inset: 0;             /* top/right/bottom/left = 0 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 0;
+    background: radial-gradient(circle at 20% 10%, #d9e8ff 0%, #b8d1ff 40%, #97bdff 75%, #86b3ff 100%);
+  }
+
+  .cc-card {
+    width: 92%;
+    max-width: 520px;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(14px);
+    border-radius: 26px;
+    padding: 48px 40px;
+    box-shadow: 0 28px 80px rgba(48, 110, 220, 0.28);
+    text-align: center;
+    animation: cc-fadeup .6s ease both;
+  }
+
+  @keyframes cc-fadeup { from {opacity:0; transform: translateY(24px);} to {opacity:1; transform:none;} }
+
+  .cc-logo{ width:92px; margin-bottom:12px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.08)); }
+  .cc-title{ font-weight:800; color:#0e47a1; font-size:1.55rem; }
+  .cc-sub{ color:#4d72e0; font-size:.95rem; margin-bottom:1.6rem; }
+
+  .form-label{ color:#1b3f75; font-weight:500; }
+  .form-control, .form-select{
+    border:1px solid #c5d5f6; border-radius:12px!important; padding:10px 14px; font-size:.95rem;
+    box-shadow:none!important; transition:all .2s ease;
+  }
+  .form-control:focus, .form-select:focus{
+    border-color:#357ae8; box-shadow:0 0 0 3px rgba(53,122,232,.22);
+  }
+
+  .btn-blue{
+    background: linear-gradient(90deg,#3c82ff,#5aa0ff);
+    color:#fff; border:none; border-radius:12px; padding:12px 0; font-weight:600;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-blue:hover{ transform: translateY(-2px); box-shadow:0 10px 26px rgba(66,133,244,.35); }
+
+  /* Hide base footer on this page only (optional) */
+  footer{ display:none; }
+</style>
+
+<div class="cc-fullscreen">
+  <div class="cc-card" data-aos="zoom-in">
+    <img src="{% static 'img/uap_logo.png' %}" alt="UAP Logo" class="cc-logo">
+    <h3 class="cc-title">Create Your Account</h3>
+    <p class="cc-sub">Join the CampusCare community in seconds 💙</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="row g-3 text-start">
+        <div class="col-md-6">
+          <label class="form-label">First Name</label>
+          {{ form.first_name }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Last Name</label>
+          {{ form.last_name }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Email</label>
+          {{ form.email }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">Username</label>
+          {{ form.username }}
+        </div>
+        <div class="col-12">
+          <label class="form-label">User Type</label>
+          {{ form.role }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Password</label>
+          {{ form.password }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Confirm Password</label>
+          {{ form.confirm_password }}
+        </div>
+      </div>
+
+      <button class="btn-blue w-100 mt-4">Create Account</button>
+      <p class="mt-3" style="color:#5f6b7b;font-size:.9rem;">
+        Already have an account? <a href="{% url 'main:login' %}" style="color:#0f46a8;font-weight:600;text-decoration:none;">Login here</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

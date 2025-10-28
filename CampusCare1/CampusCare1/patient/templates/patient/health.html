@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Health Tracker{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="p-4 bg-white rounded-4 shadow text-center">
+    <h4 class="text-primary fw-bold mb-3">My Health Records</h4>
+    <canvas id="healthChart" height="120"></canvas>
+    <p class="text-muted small mt-3">🩸 Tracks your heart rate, blood pressure & BMI over time</p>
+    <a href="{% url 'patient:dashboard' %}" class="btn btn-outline-secondary mt-4">← Back to Dashboard</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('healthChart');
+  const chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [{% for r in records %}"{{ r.date|date:'M d' }}",{% endfor %}],
+      datasets: [
+        {
+          label: 'Heart Rate',
+          data: [{% for r in records %}{{ r.heart_rate }},{% endfor %}],
+          borderColor: '#4c8ef7', backgroundColor: 'rgba(76,142,247,.2)', tension: .4, fill: true
+        },
+        {
+          label: 'BMI',
+          data: [{% for r in records %}{{ r.bmi }},{% endfor %}],
+          borderColor: '#00bfa6', backgroundColor: 'rgba(0,191,166,.2)', tension: .4, fill: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+</script>
+{% endblock %}

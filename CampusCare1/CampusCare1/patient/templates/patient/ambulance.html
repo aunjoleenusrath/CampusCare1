@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Ambulance Request{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="p-4 bg-white rounded-4 shadow">
+    <h4 class="fw-bold text-primary mb-3">Request an Ambulance</h4>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary w-100">Submit Request</button>
+    </form>
+
+    <hr class="my-4">
+    <h5 class="fw-semibold text-secondary">Previous Requests</h5>
+    <ul class="list-group">
+      {% for r in requests %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>{{ r.emergency_type }} — {{ r.location }}</span>
+        <span class="badge bg-info">{{ r.status }}</span>
+      </li>
+      {% empty %}
+      <li class="list-group-item text-muted">No requests found.</li>
+      {% endfor %}
+    </ul>
+
+    <a href="{% url 'patient:dashboard' %}" class="btn btn-outline-secondary mt-4">← Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}
